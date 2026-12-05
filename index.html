@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نبض — فحص سرعة وأداء المواقع مجانًا في ثانية</title>
+<meta name="description" content="نبض أداة عربية مجانية تفحص سرعة موقعك وأدائه: درجة الأداء والسيو والوصولية وأفضل الممارسات، مع مؤشرات Core Web Vitals وتوصيات مرتبة بالأولوية. بدون تسجيل.">
+<meta name="keywords" content="فحص سرعة الموقع, قياس أداء الموقع, Core Web Vitals, سرعة الموقع, تحسين محركات البحث, LCP, CLS, أداة مجانية">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0b1020">
+<link rel="canonical" href="https://volex960.github.io/nabd/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="نبض">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="نبض — فحص سرعة وأداء المواقع مجانًا">
+<meta property="og:description" content="افحص موقعك في ثانية: درجة الأداء والسيو والوصولية، مؤشرات Core Web Vitals، وتوصيات جاهزة للتنفيذ.">
+<meta property="og:url" content="https://volex960.github.io/nabd/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="نبض — فحص سرعة وأداء المواقع">
+<meta name="twitter:description" content="أداة عربية مجانية لفحص سرعة الموقع وأدائه مع توصيات مرتبة بالأولوية.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1020'/%3E%3Cpath d='M8 36h10l6-16 8 26 6-14h18' fill='none' stroke='%2322d3ee' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"https://volex960.github.io/nabd/#website","url":"https://volex960.github.io/nabd/","name":"نبض","inLanguage":"ar","description":"أداة عربية مجانية لفحص سرعة وأداء المواقع"},
+{"@type":"WebApplication","name":"نبض — فحص سرعة المواقع","url":"https://volex960.github.io/nabd/","applicationCategory":"DeveloperApplication","operatingSystem":"Web","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"فحص سرعة وأداء أي موقع: درجة الأداء والسيو والوصولية وأفضل الممارسات مع مؤشرات Core Web Vitals وتوصيات مرتبة."},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"هل الأداة مجانية؟","acceptedAnswer":{"@type":"Answer","text":"نعم، الفحص مجاني بالكامل وبدون تسجيل. اكتب رابط الموقع واضغط فحص."}},
+{"@type":"Question","name":"كيف يتم الفحص؟","acceptedAnswer":{"@type":"Answer","text":"نجري فحصًا حقيقيًا عبر متصفح Chrome على محاكاة جوال، ثم نعرض النتائج مقسّمة إلى أداء وسيو ووصولية وأفضل ممارسات، مع قياس زمن استجابة الشبكة من متصفحك."}},
+{"@type":"Question","name":"هل تحفظون الروابط التي أفحصها؟","acceptedAnswer":{"@type":"Answer","text":"لا نحفظ أي رابط على خوادمنا. الموقع ثابت بدون قاعدة بيانات، والفحص يُرسل إلى خدمة خارجية لإجراء القياس فقط."}},
+{"@type":"Question","name":"كم مرة يمكنني الفحص؟","acceptedAnswer":{"@type":"Answer","text":"يمكنك فحص أكثر من موقع، لكن خدمة القياس المجانية تسمح بعدد محدود من الفحوصات الجديدة يوميًا لكل زائر. الموقع المفحوص سابقًا خلال 24 ساعة يظهر بسرعة من الذاكرة المؤقتة."}},
+{"@type":"Question","name":"هل النتيجة تنطبق على الكمبيوتر أيضًا؟","acceptedAnswer":{"@type":"Answer","text":"الدرجات المعروضة على محاكاة جوال، وهي الحالة الأصعب والأهم لأن معظم الزيارات من الموبايل. تحسينها يحسّن نسخة الكمبيوتر أيضًا."}}]}
+]}
+</script>
+<style>
+:root{
+  --bg:#070b16; --bg2:#0b1020; --panel:rgba(255,255,255,.045); --panel2:rgba(255,255,255,.07);
+  --line:rgba(255,255,255,.09); --txt:#eaf0ff; --muted:#9aa7c7; --brand:#22d3ee; --brand2:#6366f1;
+  --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444; --radius:18px; --max:1080px;
+  --shadow:0 18px 50px rgba(0,0,0,.45);
+}
+html[data-theme="light"]{
+  --bg:#f5f7fc; --bg2:#ffffff; --panel:#ffffff; --panel2:#f1f4fb; --line:#e2e8f5;
+  --txt:#0e1526; --muted:#5b6b8c; --shadow:0 14px 40px rgba(16,32,64,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--txt); overflow-x:clip; max-width:100%;
+  font-family:"Segoe UI",system-ui,-apple-system,"Noto Kufi Arabic","Cairo",Tahoma,Arial,sans-serif;
+  line-height:1.75; -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+img{max-width:100%}
+.wrap{max-width:var(--max); margin:0 auto; padding:0 20px}
+.skip{position:absolute; inset-inline-start:-9999px}
+.skip:focus{inset-inline-start:12px; top:12px; background:var(--brand); color:#04121a; padding:8px 14px; border-radius:10px; z-index:99}
+header.site{
+  position:sticky; top:0; z-index:50; backdrop-filter:blur(14px);
+  background:color-mix(in srgb, var(--bg) 78%, transparent); border-bottom:1px solid var(--line);
+}
+.nav{display:flex; align-items:center; gap:18px; height:64px}
+.logo{display:flex; align-items:center; gap:10px; font-weight:800; font-size:20px; text-decoration:none}
+.logo .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center}
+.logo .mark svg{width:22px;height:22px}
+.nav ul{display:flex; gap:6px; list-style:none; margin:0; padding:0; margin-inline-start:auto}
+.nav a.lnk{white-space:nowrap;padding:8px 12px; border-radius:10px; text-decoration:none; color:var(--muted); font-size:15px; font-weight:600}
+.nav a.lnk:hover{background:var(--panel2); color:var(--txt)}
+.icon-btn{background:var(--panel); border:1px solid var(--line); color:var(--txt); width:40px; height:40px; border-radius:12px; cursor:pointer; display:grid; place-items:center; font-size:17px}
+.icon-btn:hover{background:var(--panel2)}
+@media(max-width:820px){ .nav ul{display:none} }
+@media(max-width:560px){
+  .tool form{flex-direction:column}
+  .field{flex:none; width:100%}
+  .tool .btn{width:100%}
+  .tool .btn{padding:15px 18px}
+  .hero{padding:34px 18px 18px}
+}
+
+.hero{position:relative; padding:56px 20px 26px; overflow:hidden}
+.hero:before{content:""; position:absolute; inset:-40% 20% auto 20%; height:520px; background:radial-gradient(closest-side, rgba(34,211,238,.20), transparent 70%); filter:blur(10px); pointer-events:none}
+.hero h1{font-size:clamp(28px,5vw,46px); line-height:1.25; margin:0 0 14px; letter-spacing:-.5px}
+.hero h1 .grad{background:linear-gradient(90deg,var(--brand),var(--brand2)); -webkit-background-clip:text; background-clip:text; color:transparent}
+.hero p.lead{color:var(--muted); font-size:clamp(15px,2.2vw,19px); margin:0 0 26px; max-width:720px}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
+.chip{font-size:13px; color:var(--muted); border:1px solid var(--line); background:var(--panel); padding:5px 11px; border-radius:999px}
+
+.tool{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow)}
+.tool form{display:flex; gap:10px; flex-wrap:wrap}
+.field{flex:1 1 240px; min-width:0; display:flex; align-items:center; gap:10px; background:var(--bg2); border:1px solid var(--line); border-radius:14px; padding:0 14px}
+.field input{flex:1; min-width:0; width:100%; background:none; border:0; color:var(--txt); font:inherit; font-size:16px; padding:15px 0; outline:none; direction:ltr; text-align:left}
+.field input::placeholder{color:var(--muted); direction:rtl; text-align:right}
+.btn{cursor:pointer; border:0; border-radius:14px; padding:15px 26px; font:inherit; font-weight:800; font-size:16px; color:#04121a; background:linear-gradient(135deg,var(--brand),var(--brand2)); transition:transform .12s ease, filter .12s ease}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.6; cursor:progress}
+.btn.ghost{background:var(--panel2); color:var(--txt); border:1px solid var(--line); font-weight:700; padding:11px 18px; font-size:14px}
+.hint{color:var(--muted); font-size:13px; margin-top:10px}
+.err{color:#ffb4b4; background:rgba(239,68,68,.12); border:1px solid rgba(239,68,68,.35); padding:12px 14px; border-radius:12px; margin-top:14px; font-size:14px}
+.warnbox{color:#ffe0a8; background:rgba(245,158,11,.10); border:1px solid rgba(245,158,11,.35); padding:12px 14px; border-radius:12px; margin-top:14px; font-size:14px}
+
+.steps{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px}
+.step{display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:6px 12px}
+.step .dot{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.step.on{color:var(--txt); border-color:rgba(34,211,238,.5)}
+.step.on .dot{background:var(--brand); box-shadow:0 0 0 4px rgba(34,211,238,.15)}
+.step.done .dot{background:var(--ok)}
+.step.done{color:var(--txt)}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.25);border-top-color:var(--brand);animation:sp .8s linear infinite;display:inline-block;vertical-align:-3px}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+.results{margin-top:22px; display:none}
+.results.show{display:block; animation:fade .35s ease}
+@keyframes fade{from{opacity:0; transform:translateY(8px)}to{opacity:1; transform:none}}
+.card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:20px}
+.grid{display:grid; gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){ .g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media(max-width:560px){ .g2,.g3,.g4{grid-template-columns:1fr} }
+
+.score-hero{display:grid; grid-template-columns:220px 1fr; gap:24px; align-items:center}
+@media(max-width:640px){ .score-hero{grid-template-columns:1fr; justify-items:center; text-align:center} }
+.ring{position:relative; width:200px; height:200px}
+.ring svg{transform:rotate(-90deg)}
+.ring .num{position:absolute;direction:ltr; inset:0; display:grid; place-items:center; font-size:46px; font-weight:900; letter-spacing:-2px}
+.ring .num small{display:block; font-size:12px; font-weight:600; color:var(--muted); letter-spacing:0; margin-top:-6px}
+.cat{display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px dashed var(--line)}
+.cat:last-child{border-bottom:0}
+.cat .name{flex:1; font-weight:700}
+.cat .bar{flex:1; height:8px; background:var(--panel2); border-radius:99px; overflow:hidden; max-width:220px}
+.cat .bar i{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,var(--brand),var(--brand2)); width:0; transition:width .7s ease}
+.cat .val{direction:ltr;unicode-bidi:isolate;font-weight:900; font-variant-numeric:tabular-nums; min-width:44px; text-align:left}
+.pill{font-size:12px; padding:3px 9px; border-radius:999px; font-weight:800}
+.pill.ok{background:rgba(34,197,94,.15); color:#7ee2a8}
+.pill.warn{background:rgba(245,158,11,.15); color:#ffce7a}
+.pill.bad{background:rgba(239,68,68,.15); color:#ffa3a3}
+html[data-theme="light"] .pill.ok{color:#0f7a3d}
+html[data-theme="light"] .pill.warn{color:#8a5a00}
+html[data-theme="light"] .pill.bad{color:#a01414}
+
+.vit{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px}
+.vit .k{font-size:13px; color:var(--muted); display:flex; justify-content:space-between; gap:8px}
+.vit .v{direction:ltr;unicode-bidi:isolate;font-size:24px; font-weight:900; margin-top:4px; font-variant-numeric:tabular-nums}
+.vit .d{font-size:12px; color:var(--muted); margin-top:2px}
+
+h2.sec{font-size:clamp(22px,3.4vw,30px); margin:0 0 8px; letter-spacing:-.4px}
+p.sec{color:var(--muted); margin:0 0 22px; max-width:760px}
+section{padding:44px 0; border-top:1px solid var(--line)}
+section.first{border-top:0}
+.rec{display:flex; gap:12px; padding:14px 0; border-bottom:1px dashed var(--line)}
+.rec:last-child{border-bottom:0}
+.rec .sev{width:4px; border-radius:4px; flex:0 0 4px; background:var(--warn)}
+.rec.hi .sev{background:var(--bad)}
+.rec .t{font-weight:800; margin-bottom:2px}
+.rec .d{color:var(--muted); font-size:14px}
+.rec .save{font-size:12px; color:var(--brand); font-weight:800; margin-top:4px}
+.tech{display:flex; flex-wrap:wrap; gap:8px}
+.tech span{font-size:13px; background:var(--panel2); border:1px solid var(--line); padding:4px 10px; border-radius:999px}
+.meta-line{color:var(--muted); font-size:13px; word-break:break-all}
+details.faq{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:10px}
+details.faq summary{cursor:pointer; font-weight:800; list-style:none}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary:before{content:"+"; color:var(--brand); font-weight:900; margin-inline-end:10px}
+details.faq[open] summary:before{content:"−"}
+details.faq p{color:var(--muted); margin:10px 0 0}
+.article{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:26px; margin-bottom:16px}
+.article h3{margin:0 0 6px; font-size:21px}
+.article p{color:var(--muted)}
+.article ul{color:var(--muted); padding-inline-start:20px}
+.article li{margin-bottom:6px}
+.article strong{color:var(--txt)}
+footer{border-top:1px solid var(--line); padding:30px 0 46px; color:var(--muted); font-size:14px}
+footer .cols{display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:24px}
+@media(max-width:700px){ footer .cols{grid-template-columns:1fr} }
+footer a{color:var(--muted); text-decoration:none}
+footer a:hover{color:var(--brand)}
+footer ul{list-style:none; padding:0; margin:6px 0 0}
+footer li{margin-bottom:4px}
+.foot-brand{display:flex; align-items:center; gap:10px; font-weight:800; color:var(--txt); margin-bottom:8px}
+.copy{margin-top:22px; padding-top:16px; border-top:1px dashed var(--line); font-size:13px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
+.ad-slot{border:1px dashed var(--line); border-radius:14px; padding:14px; text-align:center; color:var(--muted); font-size:12px; margin:22px 0}
+@media (prefers-reduced-motion: reduce){ *{animation:none!important; transition:none!important} html{scroll-behavior:auto} }
+:focus-visible{outline:2px solid var(--brand); outline-offset:2px; border-radius:8px}
+/* --- mobile overrides (kept last so they win) --- */
+@media(max-width:560px){
+  .tool form{flex-direction:column}
+  .field{flex:none; width:100%}
+  .tool .btn{width:100%; padding:15px 18px}
+  .hero{padding:34px 18px 18px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#tool">انتقل إلى أداة الفحص</a>
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="/nabd/"><span class="mark"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 36h10l6-16 8 26 6-14h18" fill="none" stroke="#04121a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></span> نبض</a>
+    <ul>
+      <li><a class="lnk" href="#tool">الأداة</a></li>
+      <li><a class="lnk" href="#what">إيه اللي بنقيسه</a></li>
+      <li><a class="lnk" href="#articles">مقالات</a></li>
+      <li><a class="lnk" href="#faq">أسئلة شائعة</a></li>
+      <li><a class="lnk" href="#contact">اتصل بنا</a></li>
+    </ul>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="تبديل الوضع الليلي" title="الوضع الليلي / النهاري">🌙</button>
+  </div>
+</header>
+
+<main>
+<div class="wrap hero">
+  <h1>افحص سرعة موقعك وأدائه<br><span class="grad">في صفحة واحدة، مجانًا</span></h1>
+  <p class="lead">اكتب رابط أي موقع، وهيطلعلك تقرير حقيقي: درجة الأداء والسيو والوصولية وأفضل الممارسات، ومؤشرات Core Web Vitals، وزمن استجابة الشبكة، وتوصيات مرتبة بالأولوية تقولك تبدأ بإيه بالظبط.</p>
+
+  <div class="tool" id="tool">
+    <form id="scanForm" novalidate>
+      <div class="field">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--muted)"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg>
+        <input id="urlInput" name="url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="اكتب رابط الموقع… مثال: example.com" aria-label="رابط الموقع">
+      </div>
+      <button class="btn" id="scanBtn" type="submit">افحص الآن</button>
+    </form>
+    <div class="steps" id="steps" hidden>
+      <span class="step" data-s="dns"><i class="dot"></i> DNS</span>
+      <span class="step" data-s="net"><i class="dot"></i> الشبكة</span>
+      <span class="step" data-s="lh"><i class="dot"></i> فحص الصفحة</span>
+      <span class="step" data-s="rep"><i class="dot"></i> التقرير</span>
+    </div>
+    <div class="hint">الفحص على محاكاة جوال (زي جوجل) وبياخد من 10 لـ 40 ثانية. مفيش تسجيل، ومفيش روابط بتتحفظ.</div>
+    <div id="msg"></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="results" id="results" aria-live="polite"></div>
+</div>
+
+<section id="what">
+  <div class="wrap">
+    <h2 class="sec">إيه اللي بنقيسه بالظبط؟</h2>
+    <p class="sec">مش رقم واحد غامض. كل محور بياخد درجة لوحده، وكل قياس جنبه تفسير بسيط يقولك تعمل إيه.</p>
+    <div class="grid g3">
+      <div class="card"><h3 style="margin:0 0 6px">⚡ الأداء</h3><p style="color:var(--muted);margin:0;font-size:14px">سرعة ظهور المحتوى، وزمن الحجب، واستقرار التصميم، وحجم الصفحة والصور والسكربتات اللي بتعطّل الرندر.</p></div>
+      <div class="card"><h3 style="margin:0 0 6px">🔍 السيو</h3><p style="color:var(--muted);margin:0;font-size:14px">العنوان والوصف، إمكانية الزحف، الروابط الداخلية، canonical، وhreflang — الحاجات اللي بتفرق في ترتيبك في جوجل.</p></div>
+      <div class="card"><h3 style="margin:0 0 6px">♿ الوصولية</h3><p style="color:var(--muted);margin:0;font-size:14px">تباين الألوان، بدائل الصور، أسماء الأزرار، ترتيب العناوين — عشان الموقع يبقى مقروء لأي حد ولأي قارئ شاشة.</p></div>
+      <div class="card"><h3 style="margin:0 0 6px">🛡️ أفضل الممارسات</h3><p style="color:var(--muted);margin:0;font-size:14px">HTTPS، ترويسات الأمان، مكتبات قديمة، أخطاء الكونسول، والصفحات المختلطة اللي بتبطّل الحماية.</p></div>
+      <div class="card"><h3 style="margin:0 0 6px">🌐 الشبكة</h3><p style="color:var(--muted);margin:0;font-size:14px">زمن حل اسم النطاق (DNS)، وزمن أول استجابة من متصفحك، وزمن رد السيرفر — عشان تعرف البطء من الاستضافة ولا من الموقع.</p></div>
+      <div class="card"><h3 style="margin:0 0 6px">🧩 التوصيات</h3><p style="color:var(--muted);margin:0;font-size:14px">قائمة مرتبة بالأولوية، وكل بند فيه التوفير المتوقع — بالثانية أو بالكيلوبايت — عشان تعرف تبدأ بإيه.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2 class="sec">بيشتغل إزاي؟</h2>
+    <p class="sec">تلات خطوات، من غير تركيب ولا حساب.</p>
+    <div class="grid g3">
+      <div class="card"><div style="font-size:28px">1️⃣</div><h3 style="margin:6px 0">اكتب الرابط</h3><p style="color:var(--muted);margin:0;font-size:14px">حط رابط الصفحة اللي عايز تفحصها. لو نسيته، بنضيف https:// لوحده.</p></div>
+      <div class="card"><div style="font-size:28px">2️⃣</div><h3 style="margin:6px 0">بنفحص فعلًا</h3><p style="color:var(--muted);margin:0;font-size:14px">بنفتح الصفحة في متصفح Chrome حقيقي على محاكاة جوال، وبنقيس DNS من متصفحك في نفس الوقت.</p></div>
+      <div class="card"><div style="font-size:28px">3️⃣</div><h3 style="margin:6px 0">تقرير تقرأه وتنفّذه</h3><p style="color:var(--muted);margin:0;font-size:14px">درجات + مؤشرات + توصيات، وتقدر تنسخ التقرير كله وتابع بيه مع المطوّر أو الاستضافة.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="articles">
+  <div class="wrap">
+    <h2 class="sec">مقالات تشرح الأرقام</h2>
+    <p class="sec">الأداة بتقولك المشكلة فين. المقالات دي بتقولك تعالجها إزاي.</p>
+
+    <article class="article" id="a1">
+      <h3>ليه سرعة الموقع مش رفاهية؟</h3>
+      <p>سرعة الموقع مش رقم بيتباهى بيه في تقرير. هي أول حاجة الزائر بيحس بيها، وأول حاجة جوجل بيقيسها. الصفحة اللي بتفتح في 5 ثواني بتحصل فيها حاجة واحدة: الزائر بيمشي قبل ما يشوف اللي إنت تعبت فيه.</p>
+      <p>جوجل بيستخدم بيانات الأداء الحقيقية من مستخدمين Chrome — اللي اسمها <strong>Core Web Vitals</strong> — كإشارة ترتيب. مش العامل الوحيد، لكنه عامل بيزيد وزنه سنة بعد سنة، خصوصًا في نتائج الموبايل.</p>
+      <ul>
+        <li><strong>معدل الارتداد:</strong> كل ثانية تأخير بتزوّد نسبة اللي بيقفلوا الصفحة قبل ما يشوفوها.</li>
+        <li><strong>التحويل:</strong> في المتاجر، تحسين ثانية واحدة في التحميل بيفرق في نسبة الشراء الفعلي.</li>
+        <li><strong>التكلفة:</strong> صفحة ثقيلة بتاكل باندويث من زوارك، وبتكلفك أكتر لو بتدفع مقابل الزيارات.</li>
+        <li><strong>الزحف:</strong> موقع بطيء بياخد وقت أطول في الزحف، وده بيأخر ظهور صفحاتك الجديدة.</li>
+      </ul>
+      <p>الخبر الحلو إن أغلب مشاكل السرعة متكررة ومحلولة: صور كبيرة، سكربتات مش مستخدمة، استضافة بطيئة، وملفات CSS بتعطّل الرندر. أول خطوة دايمًا إنك تقيس، وبعدها تصلح اللي له أكبر أثر.</p>
+    </article>
+
+    <article class="article" id="a2">
+      <h3>Core Web Vitals بالعربي: LCP وCLS وINP</h3>
+      <p>جوجل بيقيس تجربة الزائر بتلات مؤشرات أساسية. لو فهمت التلاتة دول، تقدر تقرأ أي تقرير أداء من غير ما تحتاج حد يترجمهولك.</p>
+      <p><strong>LCP — أكبر عنصر مرئي:</strong> الوقت اللي بياخده أكبر عنصر في الشاشة (صورة الغلاف أو العنوان الكبير) لحد ما يظهر. لو أعلى من 2.5 ثانية، الزائر حاسس إن الموقع بطيء. الحلول: صوّر الغلاف بمقاس مضبوط، استخدم صيغة WebP أو AVIF، وحمّلها بسرعة من غير lazy load.</p>
+      <p><strong>CLS — استقرار التصميم:</strong> قد إيه العناصر بتتنطط وأنت بتقرأ، لما صورة تظهر فجأة أو إعلان يدفع النص لتحت. الحد الآمن أقل من 0.1. الحل: حدّد أبعاد الصور والفيديوهات، واحجز مساحة ثابتة للإعلانات والخطوط.</p>
+      <p><strong>INP — استجابة التفاعل:</strong> لما تضغط زرار أو تكتب، الصفحة بترد في قد إيه. الحد المفضل أقل من 200 مللي ثانية. الحل: قلّل الجافاسكريبت اللي بيشتغل في الخلفية، وقسّم المهام الطويلة، وشيل اللي مش محتاجه من الصفحة.</p>
+      <p>نصيحة عملية: ابدأ بالـ LCP، لأنه أكتر مؤشر بيحس بيه الزائر وبيفرق في الترتيب. بعدها CLS، لأنه أرخص في الإصلاح — غالبًا مجرد أبعاد للصور ومساحة محجوزة للإعلانات.</p>
+    </article>
+
+    <article class="article" id="a3">
+      <h3>عشرة أسباب بتخلي موقعك بطيء — وإزاي تصلحها</h3>
+      <p>دي الأسباب اللي بتتكرر في أغلب المواقع العربية اللي بنفحصها، مرتبة من الأكتر تأثيرًا للأقل.</p>
+      <ul>
+        <li><strong>صور بحجم الشاشة الكبيرة:</strong> صورة 4000 بكسل بتتعرض في مساحة 600. صغّرها واستخدم WebP.</li>
+        <li><strong>استضافة مشدودة:</strong> زمن رد السيرفر فوق 600 مللي ثانية معناه إن المشكلة في الاستضافة مش في التصميم.</li>
+        <li><strong>إضافات وبلجنز متراكمة:</strong> كل بلجن بيضيف CSS وJS. راجع اللي مش مستخدم وشيله.</li>
+        <li><strong>خطوط كتير من جوجل:</strong> كل وزن خط طلب شبكة لوحده. اكتفي بوزنين واستخدم font-display: swap.</li>
+        <li><strong>سكربتات تحليلات وإعلانات فوق المحتوى:</strong> حمّلها بعد ما الصفحة تبقى قابلة للتفاعل.</li>
+        <li><strong>ملفات CSS وJS مش مضغوطة:</strong> التفعيل في السيرفر بيوفر ميجابايتات ببلاش.</li>
+        <li><strong>مفيش كاش:</strong> كل زيارة بتحمّل كل حاجة من الأول. فعّل الكاش لملفات الأصول.</li>
+        <li><strong>إعادة توجيه متسلسلة:</strong> http ← https ← www ← مسار تاني. كل خطوة بتضيف وقت.</li>
+        <li><strong>فيديو بيتحمّل تلقائي:</strong> فيديو واحد في أعلى الصفحة ممكن يبقى أتقل من الموقع كله.</li>
+        <li><strong>محتوى بيظهر بالجافاسكريبت:</strong> الزائر بيشوف شاشة فاضية لحد ما السكربت يخلص.</li>
+      </ul>
+      <p>مش لازم تصلح كل ده في يوم. افحص، خد أول تلات توصيات، افحص تاني، وقارن. الفرق في الدرجة هو اللي بيقولك إنك ماشي صح.</p>
+    </article>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2 class="sec">أسئلة شائعة</h2>
+    <p class="sec">أكتر حاجات بتتسأل عن الأداة والنتايج.</p>
+    <details class="faq" open><summary>هل الأداة مجانية فعلًا؟</summary><p>أيوه، بالكامل وبدون تسجيل وبدون حد أقصى للاستخدام الشخصي. مفيش نسخة مدفوعة مخفية.</p></details>
+    <details class="faq"><summary>الفحص بياخد وقت قد إيه؟</summary><p>من 10 لـ 40 ثانية في العادة، لأننا بنشغّل متصفح حقيقي بيحمّل الصفحة ويقيسها. لو نفس الرابط اتفحص خلال 24 ساعة، النتيجة بترجع فورًا من الكاش.</p></details>
+    <details class="faq"><summary>النتيجة بتنطبق على الكمبيوتر؟</summary><p>الدرجات على محاكاة جوال، لأنها الحالة الأصعب والأكتر شيوعًا. تحسينها بيحسّن نسخة الكمبيوتر كمان، بس ممكن تطلع درجات الكمبيوتر أعلى شوية.</p></details>
+    <details class="faq"><summary>ليه مرات بيقولي الخدمة مشغولة؟</summary><p>خدمة القياس المجانية اللي بنستخدمها ليها حد يومي لكل زائر. لو وصلت للحد، استنى شوية وجرب تاني — أو افحص رابط تاني.</p></details>
+    <details class="faq"><summary>هل بتحفظوا الروابط اللي بفحصها؟</summary><p>لا. الموقع صفحة ثابتة بدون قاعدة بيانات، ومفيش أي سجل للروابط. الرابط بيتبعت لخدمة القياس لإجراء الفحص وخلاص.</p></details>
+    <details class="faq"><summary>أقدر أستخدم النتيجة في تقرير لعميل؟</summary><p>أيوه، فيه زرار «انسخ التقرير» بيدي نسخة نصية مرتبة تقدر تلصقها في إيميل أو محادثة.</p></details>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <h2 class="sec">عن الموقع</h2>
+    <p class="sec" style="max-width:820px">«نبض» أداة عربية مجانية هدفها تبسّط قياس أداء المواقع. أغلب أدوات السرعة العالمية بتديك رقم كبير ومجموعة تحذيرات إنجليزي، واللي بيستخدمها بالعربي بيقفل الصفحة من غير ما يعرف يبدأ منين. هنا بنعرض نفس القياسات لكن بترتيب واضح: درجة، وتفسير، وتوصية قابلة للتنفيذ.</p>
+    <p class="sec" style="max-width:820px">الموقع بيشتغل بصفحة واحدة خفيفة، بدون حسابات ولا تتبّع شخصي. القياس نفسه بيتم عبر خدمة خارجية معروفة (Microlink) اللي بتشغّل متصفح Chrome وتقيس الصفحة، وبنضيف عليها قياس زمن الشبكة من متصفحك إنت.</p>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="wrap">
+    <h2 class="sec">سياسة الخصوصية</h2>
+    <div class="article">
+      <p><strong>آخر تحديث:</strong> ديسمبر 2026</p>
+      <p>إحنا بنحترم خصوصيتك، وبنحاول نجمع أقل قدر ممكن من البيانات. سياسة الخصوصية دي بتشرح إيه اللي بيحصل لما تستخدم الموقع.</p>
+      <p><strong>1. البيانات اللي بتكتبها:</strong> رابط الموقع اللي بتفحصه بيتبعت مباشرة من متصفحك لخدمة القياس (api.microlink.io) ولخدمة حل أسماء النطاقات (cloudflare-dns.com). إحنا مش بنخزّن الروابط دي على أي سيرفر بنملكه، لأن الموقع صفحة ثابتة بدون قاعدة بيانات.</p>
+      <p><strong>2. بيانات الاستخدام:</strong> ممكن نستخدم إحصائيات زيارات مجمّعة (زي عدد الزيارات والصفحات) بشكل مجهول لتحسين الموقع. مفيش تعريف شخصي في البيانات دي.</p>
+      <p><strong>3. ملفات تعريف الارتباط (Cookies):</strong> الموقع بيستخدم التخزين المحلي في متصفحك لحفظ اختيار الوضع الليلي/النهاري فقط. لو الموقع عرض إعلانات جوجل (AdSense) في المستقبل، جوجل ومزوّدو الإعلانات ممكن يستخدموا كوكيز لعرض إعلانات مناسبة لاهتماماتك، وتقدر تتحكم فيها من إعدادات إعلانات جوجل.</p>
+      <p><strong>4. خدمات خارجية:</strong> الفحص بيعتمد على خدمات مش تابعة للموقع، ولكل خدمة سياسة خصوصية خاصة بيها. إحنا مش مسؤولين عن ممارساتها، لكننا بنختار خدمات معروفة ومستخدمة على نطاق واسع.</p>
+      <p><strong>5. حقوقك:</strong> لو عندك سؤال عن بياناتك أو طلب حذف، كلّمنا من صفحة «اتصل بنا» وهنرد عليك.</p>
+    </div>
+  </div>
+</section>
+
+<section id="terms">
+  <div class="wrap">
+    <h2 class="sec">شروط الاستخدام</h2>
+    <div class="article">
+      <p>باستخدامك الموقع، إنت موافق على الشروط دي. لو مش موافق، من فضلك متستخدمش الموقع.</p>
+      <p><strong>الخدمة «كما هي»:</strong> بنقدّم الأداة مجانًا وبنحاول نخليها دقيقة، لكن مفيش ضمان إن النتائج مطابقة 100% لقياسات جوجل الرسمية، لأن القياس بيتأثر بالمكان والوقت وحمل الخدمة.</p>
+      <p><strong>الاستخدام المسموح:</strong> تقدر تفحص أي موقع تملكه أو عندك إذن بفحصه. ممنوع استخدام الأداة في إغراق خدمة القياس بطلبات آلية، أو فحص مواقع بغرض الإضرار بها.</p>
+      <p><strong>حدود المسؤولية:</strong> القرارات اللي بتتاخد بناءً على النتائج مسؤوليتك. إحنا مش مسؤولين عن أي خسارة مباشرة أو غير مباشرة ناتجة عن استخدام الموقع.</p>
+      <p><strong>التغييرات:</strong> ممكن نحدّث الأداة أو الشروط في أي وقت، وآخر تحديث بيتكتب في أول الصفحة.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2 class="sec">اتصل بنا</h2>
+    <p class="sec">عندك اقتراح، أو لقيت نتيجة غريبة، أو عايز تبلّغ عن مشكلة؟ اكتبلنا وهنرد في أقرب وقت.</p>
+    <div class="card" style="max-width:640px">
+      <p style="margin:0 0 12px;color:var(--muted)">أسرع طريقة: افتح تذكرة على GitHub — وده بيخلينا نتابع المشكلة بالتفصيل.</p>
+      <p style="margin:0"><a class="btn ghost" href="https://github.com/volex960/nabd/issues/new" rel="noopener">افتح تذكرة على GitHub</a></p>
+      <p style="margin:14px 0 0;color:var(--muted);font-size:14px">وللتواصل العام: <a href="https://github.com/volex960" rel="noopener">github.com/volex960</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="foot-brand"><span class="mark" style="width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center"><svg viewBox="0 0 64 64" width="18" height="18"><path d="M8 36h10l6-16 8 26 6-14h18" fill="none" stroke="#04121a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></span> نبض</div>
+        <p style="margin:0;max-width:320px">أداة عربية مجانية لفحص سرعة وأداء المواقع، بتقرير مفهوم وتوصيات قابلة للتنفيذ.</p>
+      </div>
+      <div>
+        <strong style="color:var(--txt)">الموقع</strong>
+        <ul>
+          <li><a href="#tool">الأداة</a></li>
+          <li><a href="#what">إيه اللي بنقيسه</a></li>
+          <li><a href="#articles">مقالات</a></li>
+          <li><a href="#faq">أسئلة شائعة</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong style="color:var(--txt)">قانوني</strong>
+        <ul>
+          <li><a href="#privacy">سياسة الخصوصية</a></li>
+          <li><a href="#terms">شروط الاستخدام</a></li>
+          <li><a href="#contact">اتصل بنا</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy"><span>© <span id="year">2026</span> نبض — كل الحقوق محفوظة.</span><span>صُنع بحب في مصر 🇪🇬</span></div>
+  </div>
+</footer>
+<script>
+(function(){
+"use strict";
+var $ = function(s,r){return (r||document).querySelector(s)};
+var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+/* ---------- theme ---------- */
+var themeBtn = $('#themeBtn');
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  themeBtn.textContent = t === 'dark' ? '🌙' : '☀️';
+  try{ localStorage.setItem('nabd-theme', t); }catch(e){}
+}
+try{ var savedTheme = localStorage.getItem('nabd-theme'); if(savedTheme) applyTheme(savedTheme); }catch(e){}
+themeBtn.addEventListener('click', function(){
+  applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+});
+$('#year').textContent = new Date().getFullYear();
+
+/* ---------- helpers ---------- */
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+function fmtMs(ms){ if(ms == null || isNaN(ms)) return '—'; return ms < 1000 ? Math.round(ms) + ' مللي' : (ms/1000).toFixed(2) + ' ث'; }
+function fmtBytes(b){ if(b == null || isNaN(b)) return '—'; if(b < 1024) return Math.round(b) + ' بايت'; if(b < 1048576) return (b/1024).toFixed(0) + ' ك.ب'; return (b/1048576).toFixed(2) + ' م.ب'; }
+function scoreColor(v){ if(v == null) return 'var(--muted)'; if(v >= 0.9) return 'var(--ok)'; if(v >= 0.5) return 'var(--warn)'; return 'var(--bad)'; }
+function scoreClass(v){ if(v == null) return 'warn'; if(v >= 0.9) return 'ok'; if(v >= 0.5) return 'warn'; return 'bad'; }
+function pct(v){ return v == null ? 0 : Math.round(v * 100); }
+function dv(x){
+  if(!x) return '—';
+  return String(x)
+    .replace(/([\d.,]+)\s*s\b/, '$1 ث')
+    .replace(/([\d.,]+)\s*ms\b/, '$1 مللي')
+    .replace(/\bKiB\b/g, 'ك.ب')
+    .replace(/\bMiB\b/g, 'م.ب');
+}
+
+/* ---------- Arabic labels for lighthouse audits ---------- */
+var AUD = {
+ 'first-contentful-paint':['أول ظهور للمحتوى (FCP)','المحتوى الأول بيظهر متأخر. قلّل الملفات اللي بتعطّل الرندر وضغط الـ HTML.'],
+ 'largest-contentful-paint':['أكبر عنصر مرئي (LCP)','أكبر عنصر في الشاشة بياخد وقت كبير. صغّر صورة الغلاف، استخدم WebP، وشيل lazy load عنها.'],
+ 'speed-index':['مؤشر السرعة','الصفحة بتتعبأ ببطء. حمّل الأصول الحرجة أول حاجة وأجّل الباقي.'],
+ 'total-blocking-time':['زمن الحجب الكلي (TBT)','الجافاسكريبت بيقفل المتصفح. قسّم المهام الطويلة وشيل السكربتات اللي مش مستخدمة.'],
+ 'cumulative-layout-shift':['استقرار التصميم (CLS)','العناصر بتتنطط أثناء التحميل. حدّد أبعاد الصور والفيديو، واحجز مساحة للإعلانات والخطوط.'],
+ 'interactive':['الوقت للتفاعل (TTI)','الصفحة بتاخد وقت لحد ما تبقى قابلة للاستخدام. قلّل الجافاسكريبت في التحميل الأول.'],
+ 'server-response-time':['زمن رد السيرفر','السيرفر بطيء في الرد. فعّل الكاش، أو راجع الاستضافة، أو استخدم CDN.'],
+ 'total-byte-weight':['حجم الصفحة الكلي','الصفحة تقيلة. اضغط الصور وقلّل السكربتات والخطوط.'],
+ 'render-blocking-resources':['ملفات بتعطّل الرندر','CSS وJS بيمنعوا ظهور الصفحة. حمّل الحرجة بس، وأجّل الباقي بـ defer.'],
+ 'unused-css-rules':['CSS غير مستخدم','في ستايل مش بيتستخدم في الصفحة. شيله أو قسّمه.'],
+ 'unused-javascript':['جافاسكريبت غير مستخدم','في كود بيتحمّل ومش بيتنفّذ. شيله أو حمّله عند الحاجة.'],
+ 'unminified-css':['CSS غير مضغوط','اضغط ملفات الـ CSS (minify).'],
+ 'unminified-javascript':['جافاسكريبت غير مضغوط','اضغط ملفات الـ JS (minify).'],
+ 'uses-optimized-images':['صور غير محسّنة','الصور مش مضغوطة. استخدم WebP/AVIF واضغطها.'],
+ 'modern-image-formats':['صيغ صور قديمة','استخدم WebP أو AVIF بدل JPG وPNG.'],
+ 'uses-responsive-images':['صور أكبر من اللازم','الصور أكبر من مساحة العرض. استخدم srcset بمقاسات مناسبة.'],
+ 'offscreen-images':['صور خارج الشاشة','أجّل تحميل الصور اللي تحت الشاشة بـ loading="lazy".'],
+ 'uses-text-compression':['مفيش ضغط نصي','فعّل gzip أو brotli على السيرفر.'],
+ 'uses-long-cache-ttl':['كاش قصير','فعّل كاش طويل لملفات الأصول الثابتة.'],
+ 'efficient-animated-content':['صور متحركة ثقيلة','حوّل الـ GIF لفيديو MP4 أو WebM.'],
+ 'font-display':['ظهور الخطوط','استخدم font-display: swap عشان النص يظهر بدل ما يستنى الخط.'],
+ 'third-party-summary':['سكربتات خارجية','في سكربتات طرف تالت بتاخد وقت. حمّلها بعد المحتوى الأساسي.'],
+ 'dom-size':['حجم الـ DOM','الصفحة فيها عناصر كتير. بسّط الهيكل.'],
+ 'mainthread-work-breakdown':['شغل البروسيسور','المعالج مشغول بشغل زيادة. قلّل السكربتات والأنيميشن الثقيل.'],
+ 'bootup-time':['زمن تشغيل السكربتات','سكربتات بتاكل وقت في التنفيذ. راجع مكتباتك.'],
+ 'redirects':['إعادة توجيه','في تحويلات زيادة. خلّي الرابط النهائي مباشر.'],
+ 'uses-rel-preconnect':['اتصالات مبكرة','ضيف preconnect للنطاقات المهمة.'],
+ 'uses-rel-preload':['تحميل مسبق','حمّل الموارد الحرجة مسبقًا بـ preload.'],
+ 'critical-request-chains':['سلسلة طلبات حرجة','في طلبات بتستنى بعضها. قلّل السلسلة.'],
+ 'legacy-javascript':['جافاسكريبت قديم','في polyfills مش محتاجة للمتصفحات الحديثة.'],
+ 'duplicated-javascript':['جافاسكريبت مكرر','في كود متكرر في أكتر من ملف.'],
+ 'prioritize-lcp-image':['أولوية صورة LCP','حمّل صورة الغلاف بأولوية عالية (fetchpriority="high").'],
+ 'non-composited-animations':['أنيميشن غير محسّن','استخدم transform وopacity بدل الخصائص التقيلة.'],
+ 'errors-in-console':['أخطاء في الكونسول','في أخطاء جافاسكريبت بتظهر للمستخدم. صلّحها.'],
+ 'is-on-https':['اتصال غير آمن','فعّل HTTPS.'],
+ 'redirects-http':['لا يحوّل إلى HTTPS','حوّل كل طلبات HTTP إلى HTTPS.'],
+ 'deprecations':['مكتبات قديمة','في مكتبات أو APIs مهجورة. حدّثها.'],
+ 'csp-xss':['سياسة أمان المحتوى','ضيف Content-Security-Policy.'],
+ 'has-hsts':['HSTS','ضيف ترويسة HSTS.'],
+ 'clickjacking-mitigation':['حماية من Clickjacking','ضيف X-Frame-Options أو frame-ancestors.'],
+ 'document-title':['عنوان الصفحة','ضيف <title> واضح فيه الكلمة المفتاحية.'],
+ 'meta-description':['وصف الصفحة','ضيف meta description بين 120 و160 حرف.'],
+ 'link-text':['نص الروابط','خلّي نص الرابط مفهوم بدل «اضغط هنا».'],
+ 'crawlable-anchors':['روابط غير قابلة للزحف','استخدم <a href> بدل onclick.'],
+ 'is-crawlable':['الصفحة محجوبة عن الزحف','شيل noindex أو الحجب من robots.'],
+ 'canonical':['الرابط الأساسي','ضيف rel=canonical صح.'],
+ 'hreflang':['hreflang','راجع إعدادات اللغة والمنطقة.'],
+ 'robots-txt':['robots.txt','راجع ملف robots.txt.'],
+ 'image-alt':['بدائل الصور','ضيف alt وصفي لكل صورة.'],
+ 'color-contrast':['تباين الألوان','النص مش واضح على الخلفية. زوّد التباين.'],
+ 'button-name':['أسماء الأزرار','كل زرار لازم يكون له اسم مقروء.'],
+ 'label':['تسميات الحقول','كل حقل إدخال محتاج label.'],
+ 'html-has-lang':['لغة الصفحة','ضيف lang على وسم html.'],
+ 'heading-order':['ترتيب العناوين','رتّب العناوين H1 ثم H2 ثم H3 بدون تخطي.'],
+ 'tap-targets':['مساحات اللمس','كبّر مساحة الأزرار للموبايل (44px على الأقل).'],
+ 'viewport':['إعداد العرض','ضيف meta viewport عشان الموبايل.'],
+'landmark-one-main':['معلم رئيسي للصفحة','ضيف <main> يحيط بالمحتوى الأساسي.'],
+ 'region':['أقسام الصفحة','كل محتوى لازم يكون جوه landmark (main / nav / header / footer).'],
+ 'network-dependency-tree-insight':['سلسلة طلبات متتابعة','في طلبات بتستنى بعضها بالترتيب. قلّل السلسلة الحرجة.'],
+ 'lcp-discovery-insight':['اكتشاف صورة LCP','صورة الغلاف مش بتتكتشف بسرعة. ضيف preload.'],
+ 'lcp-breakdown-insight':['تفصيل زمن LCP','أغلب زمن أكبر عنصر رايح في تحميل المورد أو الرسم. راجع الصورة أو الخط.'],
+ 'cls-culprits-insight':['مصادر اهتزاز التصميم','في عناصر بتتحرك بعد التحميل. حدّد أبعادها.'],
+ 'image-delivery-insight':['تسليم الصور','الصور محتاجة ضغط أو صيغة أحدث أو مقاس أنسب.'],
+ 'font-display-insight':['عرض الخطوط','استخدم font-display: swap.'],
+ 'third-parties-insight':['أطراف تالتة','سكربتات خارجية بتأثر على السرعة.'],
+ 'legacy-javascript-insight':['جافاسكريبت قديم','شيل الـ polyfills غير اللازمة.'],
+ 'cache-insight':['كاش','فعّل كاش طويل لملفات الأصول.'],
+ 'dom-size-insight':['حجم DOM كبير','قلّل عدد العناصر في الصفحة.'],
+ 'duplicated-javascript-insight':['كود مكرر','في جافاسكريبت مكرر بين الملفات.'],
+ 'redirects-insight':['تحويلات','قلّل خطوات إعادة التوجيه.'],
+ 'unused-css-rules':['CSS غير مستخدم','في ستايل مش بيتستخدم في الصفحة. شيله أو قسّمه.'],
+ 'aria-allowed-attr':['خصائص ARIA غير صحيحة','راجع خصائص ARIA على العناصر.'],
+ 'aria-required-attr':['خصائص ARIA ناقصة','ضيف الخصائص المطلوبة للدور.'],
+ 'aria-hidden-focus':['عناصر مخفية قابلة للتركيز','العنصر aria-hidden مش المفروض ياخد تركيز.'],
+ 'bypass':['تخطي التكرار','ضيف رابط «تخطي إلى المحتوى».'],
+ 'list':['قوائم غير صحيحة','استخدم ul/ol وli بشكل صحيح.'],
+ 'listitem':['عناصر القوائم','عناصر li لازم تكون جوه ul أو ol.'],
+ 'frame-title':['عنوان الإطار','كل iframe محتاج title.'],
+ 'video-caption':['ترجمة الفيديو','ضيف captions للفيديو.'],
+ 'object-alt':['بديل العناصر المدمجة','ضيف نص بديل.'],
+ 'duplicate-id-aria':['معرّفات مكررة','في id متكرر مستخدم في ARIA.'],
+ 'form-field-multiple-labels':['تسميات متعددة','الحقل له أكتر من label.'],
+ 'input-image-alt':['بديل أزرار الصور','ضيف alt لزر الصورة.'],
+ 'select-name':['اسم القائمة','قائمة الاختيار محتاجة اسم مقروء.'],
+ 'meta-viewport':['إعداد العرض','إعداد viewport بيمنع التكبير.'],
+ 'aria-valid-attr-value':['قيم ARIA غير صحيحة','راجع قيم خصائص ARIA.'],
+ 'aria-roles':['أدوار ARIA','استخدم دور ARIA صحيح.'],
+ 'label-content-name-mismatch':['اسم الزر لا يطابق النص','خلي الاسم المقروء مطابق للنص الظاهر.'],
+ 'unsized-images':['صور بدون أبعاد','حدّد width وheight لكل صورة.'],
+ 'inspector-issues':['مشاكل فحص','راجع تفاصيل الفحص.'],
+'render-blocking-insight':['طلبات بتعطّل الرندر','ملفات CSS وJS بتمنع ظهور الصفحة. حمّل الحرجة بس وأجّل الباقي.'],
+ 'render-blocking-resources':['ملفات بتعطّل الرندر','CSS وJS بيمنعوا ظهور الصفحة. حمّل الحرجة بس، وأجّل الباقي بـ defer.'],
+ 'largest-contentful-paint-element':['عنصر LCP','ده العنصر اللي بيحدد سرعة الظهور. حسّن تحميله.'],
+ 'lcp-lazy-loaded':['صورة LCP بتتحمّل متأخر','شيل loading="lazy" عن صورة الغلاف.'],
+ 'image-size-responsive':['أبعاد الصور','الصورة معروضة بمقاس مختلف عن مقاسها الأصلي.'],
+ 'image-aspect-ratio':['نسبة أبعاد الصورة','حدّد width وheight بنسبة صحيحة.'],
+ 'bf-cache':['ذاكرة الرجوع','الصفحة مش بتستفيد من التخزين المؤقت للرجوع.'],
+ 'third-party-facades':['بدائل السكربتات الثقيلة','استخدم facade للفيديوهات والدردشة بدل تحميلها فورًا.'],
+ 'viewport-insight':['إعداد العرض','راجع meta viewport.'],
+};
+function audLabel(id, fallback){
+  var a = AUD[id];
+  return a ? a[0] : (fallback || id);
+}
+function audDesc(id, fallback){
+  var a = AUD[id];
+  return a ? a[1] : (fallback || '');
+}
+
+/* ---------- network measurements ---------- */
+function dnsCheck(host){
+  var t0 = performance.now();
+  var url = 'https://cloudflare-dns.com/dns-query?name=' + encodeURIComponent(host) + '&type=A&ct=application/dns-json';
+  return fetch(url, {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){
+    return { ok: j.Status === 0, ms: performance.now() - t0, ips: (j.Answer || []).filter(function(a){ return a.type === 1; }).map(function(a){ return a.data; }).slice(0,3) };
+  }).catch(function(){ return { ok:false, ms: performance.now() - t0, ips: [] }; });
+}
+function clientProbe(url){
+  var t0 = performance.now();
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 25000);
+  return fetch(url, {mode:'no-cors', cache:'no-store', signal: ctrl ? ctrl.signal : undefined}).then(function(){
+    clearTimeout(timer); return { ok:true, ms: performance.now() - t0 };
+  }).catch(function(){ clearTimeout(timer); return { ok:false, ms: performance.now() - t0 }; });
+}
+function lighthouse(url){
+  var api = 'https://api.microlink.io/?url=' + encodeURIComponent(url) + '&insights&meta=false';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 75000);
+  return fetch(api, {cache:'default', signal: ctrl ? ctrl.signal : undefined}).then(function(r){
+    clearTimeout(timer);
+    return r.json().then(function(j){ return {http:r.status, body:j}; });
+  }).catch(function(e){ clearTimeout(timer); throw e; });
+}
+
+/* ---------- step UI ---------- */
+var stepEls = {};
+$$('#steps .step').forEach(function(el){ stepEls[el.getAttribute('data-s')] = el; });
+function step(name, state){
+  var el = stepEls[name]; if(!el) return;
+  el.classList.remove('on','done'); if(state) el.classList.add(state);
+}
+function showSteps(on){ $('#steps').hidden = !on; }
+function msg(html, cls){
+  var box = $('#msg');
+  if(!html){ box.innerHTML=''; return; }
+  box.innerHTML = '<div class="' + (cls || 'err') + '">' + html + '</div>';
+}
+
+/* ---------- main scan ---------- */
+var form = $('#scanForm'), input = $('#urlInput'), btn = $('#scanBtn'), results = $('#results');
+var lastReport = null;
+
+function normalize(raw){
+  var v = (raw || '').trim();
+  if(!v) return null;
+  if(!/^https?:\/\//i.test(v)) v = 'https://' + v;
+  var u;
+  try{ u = new URL(v); }catch(e){ return null; }
+  if(!u.hostname || u.hostname.indexOf('.') === -1) return null;
+  if(!/^[a-z0-9.\-]+$/i.test(u.hostname)) return null;
+  return u;
+}
+
+form.addEventListener('submit', function(ev){
+  ev.preventDefault();
+  var u = normalize(input.value);
+  if(!u){ msg('اكتب رابط صحيح، مثال: <b>example.com</b>'); input.focus(); return; }
+  run(u.href);
+});
+
+function run(url){
+  msg(''); results.classList.remove('show'); results.innerHTML = '';
+  btn.disabled = true; btn.innerHTML = '<span class="spin"></span> بنفحص…';
+  showSteps(true); step('dns','on'); step('net',''); step('lh',''); step('rep','');
+  var host = new URL(url).hostname;
+  var t0 = Date.now();
+
+  var dnsP = dnsCheck(host).then(function(r){ step('dns','done'); step('net','on'); return r; });
+  var netP = clientProbe(url).then(function(r){ step('net','done'); step('lh','on'); return r; });
+  var lhP = lighthouse(url).then(function(r){ step('lh','done'); step('rep','on'); return r; });
+
+  Promise.all([dnsP, netP, lhP]).then(function(out){
+    var dns = out[0], net = out[1], lh = out[2];
+    step('rep','done');
+    render(url, dns, net, lh, Date.now() - t0);
+    btn.disabled = false; btn.textContent = 'افحص موقع تاني';
+  }).catch(function(e){
+    btn.disabled = false; btn.textContent = 'افحص الآن';
+    step('rep','');
+    msg('حصلت مشكلة أثناء الفحص: ' + esc(e && e.message ? e.message : 'خطأ غير معروف') + '. جرّب تاني بعد شوية أو افحص رابط تاني.');
+  });
+}
+
+/* ---------- rendering ---------- */
+function ring(score){
+  var p = pct(score), r = 86, c = 2 * Math.PI * r, off = c * (1 - (score == null ? 0 : score));
+  return '<div class="ring"><svg width="200" height="200" viewBox="0 0 200 200" aria-hidden="true">' +
+    '<circle cx="100" cy="100" r="' + r + '" fill="none" stroke="var(--panel2)" stroke-width="14"/>' +
+    '<circle cx="100" cy="100" r="' + r + '" fill="none" stroke="' + scoreColor(score) + '" stroke-width="14" stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '" style="transition:stroke-dashoffset 1s ease"/>' +
+    '</svg><div class="num">' + (score == null ? '—' : p) + '<small>من 100</small></div></div>';
+}
+
+function catRow(name, score){
+  return '<div class="cat"><span class="name">' + name + '</span><span class="bar"><i style="width:' + pct(score) + '%;background:' + scoreColor(score) + '"></i></span><span class="val" style="color:' + scoreColor(score) + '">' + (score == null ? '—' : pct(score)) + '</span></div>';
+}
+
+function vit(label, value, score, note){
+  return '<div class="vit"><div class="k"><span>' + label + '</span><span class="pill ' + scoreClass(score) + '">' + (score == null ? '—' : (score >= 0.9 ? 'جيد' : score >= 0.5 ? 'يحتاج تحسين' : 'ضعيف')) + '</span></div><div class="v" style="color:' + scoreColor(score) + '">' + value + '</div><div class="d">' + (note || '') + '</div></div>';
+}
+
+function render(url, dns, net, lh, elapsed){
+  var body = lh && lh.body ? lh.body : {};
+  var ins = body.data && body.data.insights;
+  if(!ins || !ins.lighthouse){
+    var why = '';
+    if(lh && (lh.http === 429 || (body.code && /RATE|LIMIT/i.test(body.code)))) why = 'خدمة القياس المجانية وصلت للحد اليومي من الشبكة اللي إنت عليها. استنى شوية وجرب تاني.';
+    else if(body && body.message) why = esc(body.message);
+    else why = 'الخدمة رجّعت رد غير متوقع. جرّب رابط تاني أو أعد المحاولة.';
+    msg(why + '<br><span style="color:var(--muted);font-size:13px">بس لسه عندنا قياس الشبكة: DNS ' + fmtMs(dns.ms) + ' · زمن الاستجابة ' + (net.ok ? fmtMs(net.ms) : 'مش متاح') + '</span>', 'warnbox');
+    showSteps(false);
+    return;
+  }
+  var L = ins.lighthouse, A = L.audits || {}, C = L.categories || {};
+  var perf = C.performance ? C.performance.score : null;
+  var seo = C.seo ? C.seo.score : null;
+  var a11y = C.accessibility ? C.accessibility.score : null;
+  var bp = C['best-practices'] ? C['best-practices'].score : null;
+  var vals = [perf, seo, a11y, bp].filter(function(v){ return v != null; });
+  var overall = vals.length ? vals.reduce(function(a,b){ return a+b; }, 0) / vals.length : null;
+
+  function m(id){ return A[id] || {}; }
+  var lcp = m('largest-contentful-paint'), fcp = m('first-contentful-paint'), cls = m('cumulative-layout-shift'),
+      tbt = m('total-blocking-time'), si = m('speed-index'), tti = m('interactive'), srt = m('server-response-time'),
+      weight = m('total-byte-weight');
+
+  var shot = m('final-screenshot').details && m('final-screenshot').details.data;
+  var shotUrl = '';
+  if(shot && typeof shot === 'string' && shot.indexOf('data:image') === 0) shotUrl = shot;
+
+  /* recommendations */
+  var recs = [];
+  Object.keys(A).forEach(function(id){
+    var a = A[id];
+    if(!a || a.score === null || a.score === undefined) return;
+    if(a.score >= 0.9) return;
+    if(a.scoreDisplayMode === 'informative' || a.scoreDisplayMode === 'notApplicable') return;
+    var saveMs = a.details && a.details.overallSavingsMs ? a.details.overallSavingsMs : 0;
+    var saveB = a.details && a.details.overallSavingsBytes ? a.details.overallSavingsBytes : 0;
+    recs.push({id:id, score:a.score, title:audLabel(id, a.title), desc:audDesc(id, ''), saveMs:saveMs, saveB:saveB, num:a.numericValue || 0});
+  });
+  recs.sort(function(a,b){
+    var sa = (a.saveMs || 0) + (a.saveB || 0) / 50, sb = (b.saveMs || 0) + (b.saveB || 0) / 50;
+    if(sa !== sb) return sb - sa;
+    return (a.score - b.score);
+  });
+  var topRecs = recs.slice(0, 10);
+
+  var recHtml = topRecs.length ? topRecs.map(function(r){
+    var save = '';
+    if(r.saveMs > 50) save += 'توفير متوقع: ' + fmtMs(r.saveMs) + ' ';
+    if(r.saveB > 10240) save += '· ' + fmtBytes(r.saveB);
+    return '<div class="rec ' + (r.score < 0.5 ? 'hi' : '') + '"><i class="sev"></i><div><div class="t">' + esc(r.title) + '</div>' + (r.desc ? '<div class="d">' + esc(r.desc) + '</div>' : '') + (save ? '<div class="save">' + save + '</div>' : '') + '</div></div>';
+  }).join('') : '<p style="color:var(--muted);margin:0">مفيش مشاكل واضحة في الفحص ده. نتيجة نضيفة 👌</p>';
+
+  var techHtml = (ins.technologies || []).slice(0, 12).map(function(t){ return '<span>' + esc(t.name) + '</span>'; }).join('');
+
+  var dnsNote = dns.ok ? (dns.ips && dns.ips.length ? 'IP: ' + esc(dns.ips.join(', ')) : 'تم الحل') : 'فشل حل الاسم';
+
+  var html =
+  '<div class="card" style="margin-top:6px">' +
+    '<div class="score-hero">' + ring(overall) +
+      '<div style="width:100%">' +
+        '<div class="meta-line" style="margin-bottom:6px">' + esc(url) + '</div>' +
+        '<h2 style="margin:0 0 10px;font-size:22px">النتيجة العامة <span class="pill ' + scoreClass(overall) + '">' + (overall == null ? '—' : (overall >= 0.9 ? 'ممتاز' : overall >= 0.5 ? 'مقبول' : 'ضعيف')) + '</span></h2>' +
+        catRow('⚡ الأداء', perf) + catRow('🔍 السيو', seo) + catRow('♿ الوصولية', a11y) + catRow('🛡️ أفضل الممارسات', bp) +
+      '</div>' +
+    '</div>' +
+    '<div class="hint">قياس على محاكاة جوال · زمن الفحص الكامل ' + ((elapsed/1000).toFixed(1)) + ' ثانية · ' + esc((L.fetchTime || '').slice(0,16).replace('T',' ')) + ' UTC</div>' +
+  '</div>' +
+
+  '<div class="grid g4" style="margin-top:16px">' +
+    vit('أكبر عنصر مرئي LCP', dv(lcp.displayValue), lcp.score, 'المفضّل أقل من 2.5 ث') +
+    vit('استقرار التصميم CLS', dv(cls.displayValue), cls.score, 'المفضّل أقل من 0.1') +
+    vit('زمن الحجب TBT', dv(tbt.displayValue), tbt.score, 'المفضّل أقل من 200 مللي') +
+    vit('أول ظهور FCP', dv(fcp.displayValue), fcp.score, 'المفضّل أقل من 1.8 ث') +
+  '</div>' +
+
+  '<div class="grid g4" style="margin-top:12px">' +
+    vit('مؤشر السرعة', dv(si.displayValue), si.score, 'متوسط سرعة التعبئة') +
+    vit('قابلية التفاعل', dv(tti.displayValue), tti.score, 'وقت الاستخدام الفعلي') +
+    vit('حجم الصفحة', fmtBytes(weight.numericValue), weight.score, 'إجمالي التحميل') +
+    vit('زمن رد السيرفر', fmtMs(srt.numericValue), srt.score, 'من الـ Lighthouse') +
+  '</div>' +
+
+  '<div class="grid g2" style="margin-top:16px">' +
+    '<div class="card"><h3 style="margin:0 0 12px;font-size:18px">🌐 الشبكة من متصفحك</h3>' +
+      '<div class="cat"><span class="name">زمن حل الاسم (DNS)</span><span class="val">' + fmtMs(dns.ms) + '</span></div>' +
+      '<div class="cat"><span class="name">زمن الاستجابة الكامل</span><span class="val">' + (net.ok ? fmtMs(net.ms) : '—') + '</span></div>' +
+      '<div class="cat"><span class="name">زمن رد السيرفر (Lighthouse)</span><span class="val">' + (srt.numericValue ? fmtMs(srt.numericValue) : '—') + '</span></div>' +
+      '<div class="hint">DNS: ' + dnsNote + ' · القياس التقريبي من متصفحك مباشرة للصفحة</div>' +
+    '</div>' +
+    '<div class="card"><h3 style="margin:0 0 12px;font-size:18px">🧩 التقنيات المكتشفة</h3>' +
+      (techHtml ? '<div class="tech">' + techHtml + '</div>' : '<p style="color:var(--muted);margin:0">مفيش تقنيات معروفة اتكشفت.</p>') +
+      (shotUrl ? '<div style="margin-top:14px"><div class="hint" style="margin:0 0 6px">شكل الصفحة وقت الفحص:</div><img src="' + shotUrl + '" alt="لقطة من الصفحة المفحوصة" style="border-radius:10px;border:1px solid var(--line);max-height:220px;object-fit:cover;object-position:top"></div>' : '') +
+    '</div>' +
+  '</div>' +
+
+  '<div class="card" style="margin-top:16px">' +
+    '<h3 style="margin:0 0 4px;font-size:19px">🛠️ التوصيات مرتبة بالأولوية</h3>' +
+    '<p style="color:var(--muted);margin:0 0 8px;font-size:14px">' + (recs.length ? 'لقينا ' + recs.length + ' بند محتاج تحسين. ابدأ من فوق.' : '') + '</p>' +
+    recHtml +
+  '</div>' +
+
+  '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">' +
+    '<button class="btn ghost" id="copyBtn" type="button">📋 انسخ التقرير</button>' +
+    '<a class="btn ghost" href="#tool" id="againBtn">↻ افحص رابط تاني</a>' +
+  '</div>' +
+  '<div class="ad-slot">مساحة إعلانية (بتتفعّل بعد قبول الموقع في شبكة إعلانات)</div>';
+
+  results.innerHTML = html;
+  results.classList.add('show');
+  showSteps(false);
+
+  lastReport = {url:url, overall:overall, perf:perf, seo:seo, a11y:a11y, bp:bp,
+    lcp:lcp.displayValue, cls:cls.displayValue, tbt:tbt.displayValue, fcp:fcp.displayValue,
+    weight:fmtBytes(weight.numericValue), srv:fmtMs(srt.numericValue), dns:fmtMs(dns.ms), net:net.ok ? fmtMs(net.ms) : '—',
+    recs: topRecs.map(function(r){ return r.title; })};
+
+  var copyBtn = $('#copyBtn');
+  if(copyBtn) copyBtn.addEventListener('click', function(){
+    var r = lastReport; if(!r) return;
+    var txt = 'تقرير نبض — ' + r.url + '\n' +
+      'النتيجة العامة: ' + pct(r.overall) + '/100\n' +
+      'الأداء: ' + pct(r.perf) + ' · السيو: ' + pct(r.seo) + ' · الوصولية: ' + pct(r.a11y) + ' · أفضل الممارسات: ' + pct(r.bp) + '\n' +
+      'LCP: ' + r.lcp + ' · CLS: ' + r.cls + ' · TBT: ' + r.tbt + ' · FCP: ' + r.fcp + '\n' +
+      'حجم الصفحة: ' + r.weight + ' · رد السيرفر: ' + r.srv + ' · DNS: ' + r.dns + ' · استجابة: ' + r.net + '\n' +
+      (r.recs.length ? 'أهم التوصيات:\n- ' + r.recs.join('\n- ') + '\n' : '') +
+      'تم الفحص بواسطة نبض — https://volex960.github.io/nabd/';
+    var done = function(){ copyBtn.textContent = '✅ اتنسخ'; setTimeout(function(){ copyBtn.textContent = '📋 انسخ التقرير'; }, 1800); };
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done).catch(function(){ fallbackCopy(txt, done); }); }
+    else fallbackCopy(txt, done);
+  });
+  var againBtn = $('#againBtn');
+  if(againBtn) againBtn.addEventListener('click', function(){ input.value=''; input.focus(); });
+
+  if(history.replaceState){ history.replaceState(null, '', '?url=' + encodeURIComponent(url)); }
+}
+
+function fallbackCopy(txt, cb){
+  var ta = document.createElement('textarea');
+  ta.value = txt; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); cb(); }catch(e){}
+  document.body.removeChild(ta);
+}
+
+/* ---------- deep link ?url= ---------- */
+try{
+  var q = new URLSearchParams(location.search).get('url');
+  if(q){
+    input.value = q;
+    var u0 = normalize(q);
+    if(u0){ setTimeout(function(){ run(u0.href); }, 120); }
+  }
+}catch(e){}
+})();
+</script>
+</body>
+</html>
